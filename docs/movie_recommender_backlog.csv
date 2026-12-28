@@ -1,0 +1,61 @@
+Work item ID,Work type,Summary,Description,Parent
+1,Epic,Requirements Analysis and Project Planning,"Define project objectives, scope, requirements, data sources, technical approach and expected deliverables.",
+2,Task,Define Project Objectives and Expected Outcomes,"Identify target users, expected application capabilities, success criteria and academic deliverables.",1
+3,Task,Identify Functional and Non-Functional Requirements,"Capture requirements for personalized and explainable recommendations, usability, security, reliability, performance and basic scalability.",1
+4,Task,Identify and Evaluate Data Sources,"Evaluate MovieLens, TMDB and IMDb for coverage, identifiers, access methods, data quality and permitted use.",1
+5,Task,Define the Project Scope,"Specify minimum viable application, module boundaries, exclusions, constraints and priorities.",1
+6,Task,Select the Technology Stack and Tools,"Confirm Python backend, PySpark, Parquet, DVC, MLflow, RDF/OWL, Fuseki and other planned tools; settle remaining framework choices and confirm the Python backend deviation from the academic brief with the supervisor.",1
+7,Task,Define the High-Level System Architecture,"Document data, model, semantic knowledge, application and infrastructure components, interfaces and data flow.",1
+8,Epic,Foundation and DevSecOps,"Establish a secure, standardized and automated development environment. Configure essentials first; expand tests and workflows as components evolve.",
+9,Task,Set Up GitHub Repository and Git Workflow,"Initialize the repository, project structure, README, .gitignore, branches, pull requests and main branch protection.",8
+10,Task,Set Up Development Environment,Configure Python dependencies and initial reproducible Docker/Docker Compose development environment.,8
+11,Task,Configure Code Quality and Testing Framework,"Configure linting, formatting and initial Pytest structure with a minimal setup verification test; write component tests progressively.",8
+12,Task,Set Up Continuous Integration (CI),Configure GitHub Actions to run quality checks and available tests on pull requests and require relevant checks before merging.,8
+13,Task,Configure Security and Secrets Management,"Configure environment variables, GitHub Secrets and basic dependency and secret scanning. Keep credentials and sensitive data out of Git.",8
+14,Task,Set Up Continuous Delivery (CD),Prepare the initial workflow for building and publishing Docker images to GHCR; extend deployment automation when services are ready.,8
+15,Epic,Big Data Processing and Data Preparation,"Build a reliable, reproducible and scalable data processing pipeline using Python, PySpark, Parquet and DVC without Airflow.",
+16,Task,Collect and Ingest Data,"Collect MovieLens, TMDB and IMDb data from authorized sources under applicable usage terms and preserve raw datasets.",15
+17,Task,Perform Exploratory Data Analysis (EDA),"Explore distributions, relationships, missing values and anomalies with Apache Spark and notebooks; document relevant findings.",15
+18,Task,Clean and Transform Data,"Handle missing values, duplicates, invalid values and inconsistent formats; standardize types and identifiers.",15
+19,Task,Integrate and Enrich Datasets,"Join data sources using reliable movie identifiers, enrich metadata and assess unmatched records and join cardinality.",15
+20,Task,Implement Data Quality Validation,"Implement automated PySpark checks for completeness, uniqueness, validity, consistency, schema and referential integrity. Report failures and prevent invalid data from propagating.",15
+21,Task,Store and Version Datasets,"Store processed datasets in Parquet, separate raw, cleaned and curated layers, and version datasets with DVC.",15
+22,Task,Build Automated Data Processing Pipeline,"Combine ingestion, cleaning, transformation, enrichment, validation and storage in a modular, reproducible Python/PySpark pipeline executable on demand.",15
+23,Epic,Deep Learning and Recommendation System,"Train, evaluate and optimize a deep learning recommendation model against a baseline and prepare a versioned model for inference.",
+24,Task,Prepare Data and Engineer Features,"Prepare model inputs and encodings; create leakage-free training, validation and test datasets, using temporal splits when appropriate.",23
+25,Task,Build and Evaluate Baseline Model,Implement a simple recommendation benchmark such as popularity-based recommendation or matrix factorization; record initial evaluation metrics.,23
+26,Task,Develop and Train Deep Learning Model,"Design and train the selected deep learning model; track parameters, metrics and artifacts with MLflow.",23
+27,Task,Perform Hyperparameter Tuning,Optimize key hyperparameters on validation data and track trials in MLflow; keep test data separate.,23
+28,Task,Evaluate and Compare Models,"Compare model and baseline using a consistent protocol with relevant metrics such as Precision@K, Recall@K and NDCG@K; use rating-error metrics only when applicable.",23
+29,Task,Version and Prepare Final Model for Inference,Register and version the selected model with MLflow; retain preprocessing and configuration artifacts and verify inference.,23
+30,Epic,Ontology and Knowledge Graph,"Design, build and validate a semantic knowledge base of films, users and preferences using RDF/OWL, Apache Jena Fuseki and SPARQL.",
+31,Task,Design Film Ontology,"Formalize domain concepts, properties, relations and constraints in Protégé using OWL, including movies, characteristics and user preferences.",30
+32,Task,Extract and Map Information,Extract and map knowledge from prepared datasets to the ontology using Python and RDFLib.,30
+33,Task,Build and Populate the Knowledge Graph,Generate RDF triples automatically and populate a persistent knowledge graph in Apache Jena Fuseki with TDB2.,30
+34,Task,Implement Semantic Inference and Fuzzy Logic,Configure appropriate reasoning rules to derive knowledge and implement fuzzy preference levels in Python; validate the chosen reasoning approach.,30
+35,Task,Implement Semantic Queries,"Develop SPARQL queries for movie characteristics, preferences and graph paths that support recommendations and explanations.",30
+36,Task,Validate and Version the Knowledge Base,"Check ontology consistency, graph integrity and inference results; version ontology, mapping code and graph snapshots with Git/DVC as appropriate.",30
+37,Epic,Application Development and Integration,Combine deep learning and semantic knowledge into a hybrid engine and integrate it into a functional Python-based backend and interactive web application.,
+38,Task,Build Hybrid Recommendation Engine,Combine model predictions with semantic preferences or knowledge graph relationships to generate ranked personalized recommendations.,37
+39,Task,Evaluate Hybrid Recommendations and Generate Explanations,Compare hybrid and non-hybrid recommendations using the same evaluation protocol; generate clear explanations grounded in actual semantic evidence.,37
+40,Task,Design and Set Up Application Database,"Design and configure PostgreSQL for application users, movie references, ratings, interactions and feedback.",37
+41,Task,Build Model Inference API,Expose the hybrid engine through a dedicated Python API with validated inputs and recommendation/explanation outputs.,37
+42,Task,Build Backend API,"Implement Python business logic and REST endpoints for user management, catalog discovery, ratings, preference updates, feedback collection and communication with the inference service.",37
+43,Task,Build Frontend Application,"Develop an interactive JavaScript/TypeScript web interface for browsing films, expressing preferences, ratings and viewing personalized recommendations with explanations.",37
+44,Task,Perform Application Smoke Testing,"Perform a quick end-to-end check of the integrated application: user flow, movie discovery, feedback persistence and recommendation generation with explanations.",37
+45,Epic,MLOps and Model Lifecycle Management,"Extend existing MLflow and DVC foundations to monitor the model, analyze feedback, enable reproducible retraining and manage controlled updates.",
+46,Task,Implement Model Monitoring and Feedback Analysis,Monitor inference metrics and available recommendation quality or drift indicators; analyze feedback already collected by the backend.,45
+47,Task,Build Automated Model Retraining Pipeline,"Create a reproducible on-demand Python workflow for updated data, versioning, retraining and evaluation using existing DVC and MLflow facilities.",45
+48,Task,Implement Model Update and Rollback Strategy,Validate candidate versions before controlled promotion and verify updating and restoring a previously registered model.,45
+49,Epic,Deployment and Application Monitoring,"Deploy the integrated application and provide essential visibility into service availability, errors and resource utilization.",
+50,Task,Configure and Deploy Application Services,"Finalize Docker images, Docker Compose configuration, networking and persistent storage; deploy and verify service health.",49
+51,Task,Automate Application Deployment,"Extend existing GitHub Actions CI/CD workflows for controlled deployment to a chosen reachable environment, using published images.",49
+52,Task,Implement Application Monitoring and Logging,"Implement Python application logs and essential service health, latency, errors and resource metrics with Prometheus and Grafana.",49
+53,Epic,Scalability and Performance Optimization,Improve performance where needed and demonstrate basic local Kubernetes scalability without requiring a large-scale production or cloud infrastructure.,
+54,Task,Perform Load and Performance Testing,"Use simple representative load tests; record baseline latency, throughput, errors and resource consumption; identify major bottlenecks.",53
+55,Task,Optimize Application Performance,"Address identified bottlenecks in database access, APIs, model inference or resource utilization and reassess performance.",53
+56,Task,Deploy and Scale Application on Kubernetes,"Migrate services to a local Kubernetes cluster, demonstrate basic replication and scaling and compare relevant performance measurements with the baseline.",53
+57,Epic,Project Finalization and Documentation,"Complete project documentation, operational procedures, requirements validation and academic deliverables.",
+58,Task,Finalize Project Documentation,"Consolidate technical documentation, architecture diagrams, API information, installation instructions and user guide written during development.",57
+59,Task,Create Operational Runbooks,"Document deployment, monitoring, troubleshooting, recovery, retraining and model rollback procedures.",57
+60,Task,Finalize Project Validation and Deliverables,"Validate requirements and explainability, consolidate measured results and limitations, and prepare the final report, presentation and demonstration.",57
