@@ -6,6 +6,19 @@ __pycache__/
 # C extensions
 *.so
 
+# Python virtual environments
+.venv/
+venv/
+
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
 # Distribution / packaging
 .Python
 build/
